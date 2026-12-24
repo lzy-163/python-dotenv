@@ -10,7 +10,7 @@ jobs:
       max-parallel: 8
       matrix:
         os:
-          - ubuntu-latest
+          - ubuntu-22.04
         python-version: ["3.8", "3.9", "3.10", "3.11", "3.12", pypy3.9, pypy3.10]
 
     steps:
@@ -27,4 +27,6 @@ jobs:
         pip install tox tox-gh-actions
 
     - name: Test with tox
-      run: tox
+      run: |
+        sed -i -E "s/^(\s*)mypy$/\1mypy<1.19/" tox.ini
+        tox
